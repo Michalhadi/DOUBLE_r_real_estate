@@ -28,7 +28,12 @@ export function PropertiesClient() {
     <main className={styles.page} data-tone={theme.page.tone} data-font={theme.page.font} data-cards={L.layout} data-style={L.cardStyle} style={{ ["--accent" as string]: theme.page.accent }}>
       <header className={styles.hero}>
         <div className={styles.top}>
-          <span className={styles.brand}>{theme.page.company.toUpperCase()}</span>
+          {theme.page.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={theme.page.logo} alt={theme.page.company} className={styles.logo} />
+          ) : (
+            <span className={styles.brand}>{theme.page.company.toUpperCase()}</span>
+          )}
           <Link href="/real-estate/agent" className={styles.topLink}>Talk to {repName}</Link>
         </div>
         <div className={styles.heroInner}>

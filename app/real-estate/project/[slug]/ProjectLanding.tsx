@@ -121,7 +121,12 @@ export function ProjectLanding({ slug }: { slug: string }) {
         )}
         <div className={styles.heroShade} />
         <header className={styles.top}>
-          <span className={styles.brand}>{T.company.toUpperCase()}</span>
+          {T.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={T.logo} alt={T.company} className={styles.logo} />
+          ) : (
+            <span className={styles.brand}>{T.company.toUpperCase()}</span>
+          )}
           <button type="button" className={styles.topLink} onClick={goChat}>Talk to {repName}</button>
         </header>
         <div className={styles.heroText}>

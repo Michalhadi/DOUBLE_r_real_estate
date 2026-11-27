@@ -62,3 +62,6 @@
 .page[data-style="compact"] .tag { display: none; }
 .page[data-style="compact"] .body { padding: 14px 18px 16px; }
 @media (max-width: 640px) { .page[data-cards="list"] .card { flex-direction: column; } .page[data-cards="list"] .media { width: 100%; } }
+
+.logo { height: 44px; max-width: 220px; object-fit: contain; background: rgba(255,255,255,.94); padding: 6px 12px; border-radius: 8px; box-sizing: border-box; }
+.page[data-tone="light"] .logo { background: transparent; padding: 0; }

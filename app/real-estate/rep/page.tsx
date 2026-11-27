@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import styles from "../_css/admin.module.css";
 import studio from "./studio.module.css";
 import { Shell } from "@/components/real-estate/Shell";
@@ -28,8 +28,9 @@ export default function RepStudio() {
 
 function Studio() {
   const qs = useSearchParams();
-  const initial = qs.get("tab") === "properties" ? "Properties page" : qs.get("tab") === "page" ? "Project page" : "Rep";
-  const [tab, setTab] = useState(initial);
+  const router = useRouter();
+  const tab = qs.get("tab") === "properties" ? "Properties page" : qs.get("tab") === "page" ? "Project page" : "Rep";
+  const setTab = (t: string) => router.replace(`/real-estate/rep?tab=${t === "Properties page" ? "properties" : t === "Project page" ? "page" : "rep"}`);
   const [device, setDevice] = useState("Mobile");
   const theme = useTheme();
   const [tone, setTone] = useState("Warm");
@@ -43,6 +44,12 @@ function Studio() {
     if (!f) return;
     const data = await downscale(f);
     update((t) => ({ ...t, repPhoto: data }));
+  }
+
+  async function onLogo(f: File | undefined) {
+    if (!f) return;
+    const data = await downscale(f, 360, "png");
+    page({ logo: data });
   }
 
   const src = tab === "Properties page" ? "/real-estate/properties" : "/real-estate/project/marina-towers";
@@ -101,7 +108,23 @@ function Studio() {
               </div>
               <div className={styles.panel}>
                 <h2 className={styles.sectionTitle}>Brand</h2>
-                <Input label="Company name (top of the page)" value={theme.page.company} onChange={(e) => page({ company: e.target.value })} />
+                <div>
+                  <p className={styles.hint}>Company logo</p>
+                  <div className={styles.repRow}>
+                    <span className={studio.logoBox}>
+                      {theme.page.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={theme.page.logo} alt="Company logo" className={studio.logoImg} />
+                      ) : (
+                        <span className={studio.logoEmpty}>No logo</span>
+                      )}
+                    </span>
+                    <label className={studio.upload}>Upload logo<input type="file" accept="image/*" hidden onChange={(e) => onLogo(e.target.files?.[0])} /></label>
+                    {theme.page.logo && <Button variant="ghost" onClick={() => page({ logo: undefined })}>Remove</Button>}
+                  </div>
+                  <p className={styles.hint}>PNG or SVG with a transparent background works best. Shown at the top of every project page and the all-properties page, and in WhatsApp.</p>
+                </div>
+                <Input label="Company name (used when there is no logo, and in the page title)" value={theme.page.company} onChange={(e) => page({ company: e.target.value })} />
                 <div>
                   <p className={styles.hint}>Brand color</p>
                   <div className={studio.swatches}>

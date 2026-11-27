@@ -117,3 +117,6 @@
 .hero[data-layout="editorial"] .stats dt { color: #5b6676; }
 .hero[data-layout="editorial"] .cta { background: #101828; color: #fff; }
 .hero[data-layout="editorial"] .ctaText small { color: #cdd7e4; }
+
+.logo { height: 38px; max-width: 200px; object-fit: contain; }
+.hero:not([data-tone="light"]):not([data-layout="split"]):not([data-layout="editorial"]) .logo { background: rgba(255,255,255,.94); padding: 6px 12px; border-radius: 8px; height: 44px; box-sizing: border-box; }

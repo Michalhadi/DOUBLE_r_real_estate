@@ -11,6 +11,7 @@ export interface PageTheme {
   font: "sans" | "serif";
   cta: string;
   company: string;
+  logo?: string;
 }
 
 export interface ListTheme {
@@ -76,7 +77,7 @@ export function resetTheme() {
 export const fill = (s: string, rep: string) => s.replaceAll("{rep}", rep);
 
 /** Downscale an uploaded photo so it fits in localStorage. */
-export function downscale(file: File, max = 480): Promise<string> {
+export function downscale(file: File, max = 480, type: "jpeg" | "png" = "jpeg"): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
@@ -86,7 +87,7 @@ export function downscale(file: File, max = 480): Promise<string> {
       c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
       c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      resolve(c.toDataURL("image/jpeg", 0.85));
+      resolve(type === "png" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
     };
     img.onerror = reject;
     img.src = url;

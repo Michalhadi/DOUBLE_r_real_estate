@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import styles from "../_css/admin.module.css";
 import { Shell } from "@/components/real-estate/Shell";
 import { Tabs } from "@/components/nav/Tabs";
@@ -18,8 +18,13 @@ export default function SettingsPage() { return (<Suspense><Settings /></Suspens
 
 function Settings() {
   const qs = useSearchParams();
-  const [tab, setTab] = useState(MAP[qs.get("tab") ?? ""] ?? "Google Sheet");
+  const router = useRouter();
+  const tab = MAP[qs.get("tab") ?? ""] ?? "Google Sheet";
   const active = Object.entries(MAP).find(([, v]) => v === tab)?.[0] ?? "sheet";
+  const setTab = (t: string) => {
+    const key = Object.entries(MAP).find(([, v]) => v === t)?.[0] ?? "sheet";
+    router.replace(`/real-estate/settings?tab=${key}`);
+  };
   return (
     <Shell activeId={active}>
       <div><h1 className={styles.pageTitle}>Settings</h1><p className={styles.pageSubtitle}>Connections and team for this workspace.</p></div>
