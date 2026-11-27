@@ -55,8 +55,9 @@ The dashboard is where a project is created and run; the prototype is what that 
 - Live preview of the real page (mobile or desktop); changes save automatically
 Also built: working pages for Leads, Viewings, Inbox, Media library, Sources and Settings (Google Sheet, WhatsApp, Team).
 
-### Phase 4 — Onboarding  (`/real-estate/onboarding`)
-Connect WhatsApp, connect Google Sheet, create rep persona (name, photo, tone, brand), add first property with media, submit the opening template, copy lead-form webhook URL.
+### Phase 4 — Onboarding  ✅ built
+`/real-estate/onboarding`: standalone wizard with a step rail (locked until reached), Back / Next, and a summary. Progress is saved in the browser.
+Account · Modules & plan · Lead sources (flow diagram, webhook URL, "Send test lead", Google Sheet, CRM choice) · Brand & rep (logo, color, rep photo and name, live preview) · First project ("Fill from brochure", live preview) · What the rep asks (qualification toggles, draft base prompt) · WhatsApp (connect, opening template, consent attestation) · Viewing calendar · Team · Summary.
 
 ### Later
 Media library (renderings, photos, floor plans, video) with the agent sending the right asset by intent · Bambi / Shakal / Nadlan2U adapters · reminders and follow-ups · nurture of past leads.

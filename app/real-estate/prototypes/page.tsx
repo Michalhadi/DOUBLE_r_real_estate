@@ -59,6 +59,14 @@ const PROTOTYPES: Prototype[] = [
     href: "/real-estate/dashboard",
   },
   {
+    id: "onboard",
+    group: "Developer / brokerage",
+    title: "Onboarding",
+    subtitle: "From sign-up to first project",
+    description: "Account, lead sources, brand and rep, first project, WhatsApp, calendar and team. About ten minutes.",
+    href: "/real-estate/onboarding",
+  },
+  {
     id: "agent",
     group: "Developer / brokerage",
     title: "Property agent",

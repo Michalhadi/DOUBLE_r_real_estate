@@ -55,6 +55,7 @@ export default function RealEstateDashboard() {
               <p className={styles.pageSubtitle}>Skyline Developments · leads, viewings and sources at a glance.</p>
             </div>
             <div role="group" aria-label="Range" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <Link href="/real-estate/onboarding"><Button variant="secondary">Setup guide</Button></Link>
               <Link href="/real-estate/projects/new"><Button variant="primary">New project</Button></Link>
               {([["today", "Today"], ["7d", "7 days"], ["30d", "30 days"]] as const).map(([id, label]) => (
                 <Button key={id} variant={range === id ? "primary" : "secondary"} onClick={() => setRange(id)}>{label}</Button>
